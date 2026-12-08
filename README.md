@@ -2,7 +2,7 @@
 
 Веб-приложение для поиска тиммейтов к дипломному проекту и хакатону.
 
-> Проект в разработке. Сейчас готова база данных (PostgreSQL) с моделями, миграциями и тестовыми данными.
+> Проект в разработке. Готовы база данных (PostgreSQL) и REST API с JWT-авторизацией. Фронтенд (React) в работе.
 
 ## Быстрый старт (база данных)
 
@@ -18,6 +18,18 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
-Админка: http://127.0.0.1:8000/admin/ (логин `admin`, пароль `admin12345`).
+- Админка: http://127.0.0.1:8000/admin/ (логин `admin`, пароль `admin12345`).
+- Документация API (Swagger): http://127.0.0.1:8000/api/docs/
+
+## Фронтенд
+
+```bat
+cd frontend
+copy .env.example .env
+npm install
+npm run dev
+```
+
+Откройте http://localhost:5173/ (демо-логин `tamerlan`, пароль `demo12345`).
 
 Команда и роли: [ROLES.md](ROLES.md).
