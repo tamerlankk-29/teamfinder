@@ -1,0 +1,17 @@
+# База данных PostgreSQL для локальной разработки.
+# Запуск:  docker compose up -d db
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-teamfinder}
+      POSTGRES_USER: ${DB_USER:-teamfinder}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-teamfinder}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
