@@ -111,6 +111,12 @@ class TeamViewSet(viewsets.ModelViewSet):
                 .annotate(members_count=Count("memberships", distinct=True))
                 .prefetch_related(Prefetch("memberships", queryset=TeamMember.objects.select_related("user"))))
 
+    def get_permissions(self):
+        # join / leave / invite проверяют права в services.py
+        if self.action in ("join", "leave", "invite"):
+            return [permissions.IsAuthenticated()]
+        return super().get_permissions()
+
     def perform_create(self, serializer):
         team = services.create_team(self.request.user, **serializer.validated_data)
         serializer.instance = self.get_queryset().get(pk=team.pk)
