@@ -32,4 +32,15 @@ npm run dev
 
 Откройте http://localhost:5173/ (демо-логин `tamerlan`, пароль `demo12345`).
 
+## Тесты бэкенда
+
+База данных должна быть запущена (`docker compose up -d db`).
+
+```bat
+cd backend
+venv\Scripts\activate
+pip install -r requirements-dev.txt
+pytest
+```
+
 Команда и роли: [ROLES.md](ROLES.md).
