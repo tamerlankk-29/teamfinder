@@ -89,3 +89,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .field-check { flex-direction: row; align-items: center; gap: 8px; }
 .field-check label { margin: 0; font-weight: 400; }
 h3 { font-size: 1.05rem; margin: 0 0 6px; }
+
+/* --- поиск, фильтры, пагинация --- */
+.filters { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.filters .field { flex: 1; min-width: 160px; margin-bottom: 0; }
+.pagination { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 20px 0; }
