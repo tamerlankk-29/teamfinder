@@ -7,6 +7,7 @@ import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProfilePage from "./pages/ProfilePage";
 import RegisterPage from "./pages/RegisterPage";
+import StudentsPage from "./pages/StudentsPage";
 import TeacherDetailPage from "./pages/TeacherDetailPage";
 import TeachersPage from "./pages/TeachersPage";
 import TeamDetailPage from "./pages/TeamDetailPage";
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/teams/new" element={protect(<TeamFormPage />)} />
         <Route path="/teams/:id" element={protect(<TeamDetailPage />)} />
         <Route path="/teams/:id/edit" element={protect(<TeamFormPage />)} />
+        <Route path="/students" element={protect(<StudentsPage />)} />
         <Route path="/teachers" element={protect(<TeachersPage />)} />
         <Route path="/teachers/:id" element={protect(<TeacherDetailPage />)} />
         <Route path="/inbox" element={protect(<InboxPage />)} />
