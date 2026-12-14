@@ -13,8 +13,8 @@ export default function DecisionButtons({ onDecide }) {
   };
   return (
     <div className="actions">
-      <button type="button" className="btn" disabled={busy} onClick={() => decide("accepted")}>Принять</button>
-      <button type="button" className="btn btn-light" disabled={busy} onClick={() => decide("rejected")}>Отклонить</button>
+      <button type="button" className="btn btn-sm" disabled={busy} onClick={() => decide("accepted")}>Принять</button>
+      <button type="button" className="btn btn-light btn-sm" disabled={busy} onClick={() => decide("rejected")}>Отклонить</button>
     </div>
   );
 }

@@ -62,9 +62,13 @@ export default function RegisterPage() {
   };
 
   return (
-    <section className="card narrow">
-      <h1>Регистрация студента</h1>
-      <p className="muted">Преподавателей добавляет администратор.</p>
+    <section className="auth auth-wide">
+      <div className="auth-head">
+        <div className="logo-mark" aria-hidden="true">TF</div>
+        <h1>Регистрация студента</h1>
+        <p>Создайте профиль, чтобы находить команду и тиммейтов. Преподавателей добавляет администратор.</p>
+      </div>
+      <div className="card">
       <ErrorMessage error={error} />
       <form onSubmit={onSubmit} noValidate>
         <div className="row">
@@ -101,11 +105,12 @@ export default function RegisterPage() {
         <FormField label="Студенческий билет (фото или PDF, до 5 МБ)" name="student_card" error={errors.student_card}>
           <input id="field-student_card" type="file" accept="image/*,.pdf" onChange={(e) => setCard(e.target.files[0] || null)} />
         </FormField>
-        <button className="btn" type="submit" disabled={submitting}>
+        <button className="btn btn-block" type="submit" disabled={submitting}>
           {submitting ? "Создаём аккаунт..." : "Зарегистрироваться"}
         </button>
       </form>
-      <p className="muted">
+      </div>
+      <p className="auth-foot">
         Уже есть аккаунт? <Link to="/login">Войти</Link>
       </p>
     </section>

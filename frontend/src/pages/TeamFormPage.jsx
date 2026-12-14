@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import FormField from "../components/FormField";
 import { ErrorMessage, Loading } from "../components/StateViews";
@@ -68,8 +68,14 @@ export default function TeamFormPage() {
   if (loading) return <Loading />;
 
   return (
-    <section className="card narrow">
-      <h1>{isEdit ? "Редактировать команду" : "Создать команду"}</h1>
+    <section className="narrow">
+      <div className="page-head">
+        <div>
+          <h1>{isEdit ? "Редактировать команду" : "Создать команду"}</h1>
+          <p>{isEdit ? "Изменения сразу увидят все участники." : "Вы станете создателем команды и сможете принимать заявки и приглашать студентов."}</p>
+        </div>
+      </div>
+      <div className="card">
       <ErrorMessage error={error} />
       <form onSubmit={onSubmit} noValidate>
         <FormField label="Название команды" name="name" value={form.name} onChange={onChange} error={errors.name} required />
@@ -78,15 +84,19 @@ export default function TeamFormPage() {
         </FormField>
         <FormField label="Тема проекта" name="project_topic" value={form.project_topic} onChange={onChange} error={errors.project_topic} />
         <FormField label="Описание проекта" name="description" as="textarea" value={form.description} onChange={onChange} error={errors.description} />
-        <FormField label="Требования для вступления" name="requirements" as="textarea" value={form.requirements} onChange={onChange} error={errors.requirements} />
-        <FormField label="Ссылка на чат (Telegram / WhatsApp)" name="chat_link" type="url" placeholder="https://t.me/..." value={form.chat_link} onChange={onChange} error={errors.chat_link} />
+        <FormField label="Кого ищем (требования для вступления)" name="requirements" as="textarea" value={form.requirements} onChange={onChange} error={errors.requirements} />
+        <FormField label="Ссылка на чат (Telegram / WhatsApp)" name="chat_link" type="url" placeholder="https://t.me/..." hint="Ссылку увидят только участники команды." value={form.chat_link} onChange={onChange} error={errors.chat_link} />
         <FormField label="Максимум участников" name="max_members" type="number" min="2" max="10" value={form.max_members} onChange={onChange} error={errors.max_members} />
         <div className="field field-check">
           <input id="field-is_open" type="checkbox" name="is_open" checked={form.is_open} onChange={onChange} />
           <label htmlFor="field-is_open">Набор открыт</label>
         </div>
-        <button className="btn" type="submit" disabled={submitting}>{submitting ? "Сохраняем..." : "Сохранить"}</button>
+        <div className="form-actions">
+          <button className="btn" type="submit" disabled={submitting}>{submitting ? "Сохраняем..." : "Сохранить"}</button>
+          <Link className="btn btn-ghost" to={isEdit ? `/teams/${id}` : "/teams"}>Отмена</Link>
+        </div>
       </form>
+      </div>
     </section>
   );
 }
