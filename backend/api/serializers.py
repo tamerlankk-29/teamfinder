@@ -195,5 +195,9 @@ class InviteSerializer(serializers.Serializer):
     username = serializers.CharField()
 
 
+class RemoveMemberSerializer(serializers.Serializer):
+    user = serializers.IntegerField(help_text="id пользователя, которого нужно исключить")
+
+
 class DecisionSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=[Status.ACCEPTED, Status.REJECTED])

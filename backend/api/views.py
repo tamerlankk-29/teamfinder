@@ -13,7 +13,8 @@ from . import services
 from .filters import StudentFilter, TeamFilter
 from .permissions import IsOwnerOrReadOnly, IsTeacher
 from .serializers import (DecisionSerializer, InvitationSerializer, InviteSerializer,
-                          JoinRequestSerializer, RegisterSerializer, TeacherApplicationSerializer,
+                          JoinRequestSerializer, RegisterSerializer, RemoveMemberSerializer,
+                          TeacherApplicationSerializer,
                           TeacherSerializer, TeamSerializer, TopicSerializer, UniversitySerializer,
                           UserSerializer)
 
@@ -60,7 +61,7 @@ class StudentViewSet(viewsets.ReadOnlyModelViewSet):
     ordering = ["last_name"]
 
     def get_queryset(self):
-        return User.objects.filter(role=User.Role.STUDENT, is_active=True).select_related("university")
+        return User.objects.filter(role=User.Role.STUDENT, is_active=True, is_staff=False).select_related("university")
 
 
 class TeacherViewSet(viewsets.ReadOnlyModelViewSet):
@@ -97,7 +98,7 @@ class TopicViewSet(viewsets.ModelViewSet):
 # ---------- Команды ----------
 
 class TeamViewSet(viewsets.ModelViewSet):
-    """CRUD команд + подать заявку, пригласить, выйти."""
+    """CRUD команд + подать заявку, пригласить, выйти, исключить участника."""
     serializer_class = TeamSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwnerOrReadOnly]
     parser_classes = [MultiPartParser, FormParser, JSONParser]
@@ -113,7 +114,7 @@ class TeamViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         # join / leave / invite проверяют права в services.py
-        if self.action in ("join", "leave", "invite"):
+        if self.action in ("join", "leave", "invite", "remove_member"):
             return [permissions.IsAuthenticated()]
         return super().get_permissions()
 
@@ -143,6 +144,14 @@ class TeamViewSet(viewsets.ModelViewSet):
             return Response({"error": {"code": "forbidden", "message": "Создатель не может выйти из своей команды.",
                                        "details": {}}}, status=status.HTTP_400_BAD_REQUEST)
         team.memberships.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @extend_schema(request=RemoveMemberSerializer, responses={204: None})
+    @action(detail=True, methods=["post"], url_path="remove-member")
+    def remove_member(self, request, pk=None):
+        data = RemoveMemberSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        services.remove_member(self.get_object(), request.user, data.validated_data["user"])
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

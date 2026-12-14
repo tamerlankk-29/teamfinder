@@ -774,7 +774,7 @@ paths:
   /api/teams/:
     get:
       operationId: teams_list
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: query
         name: has_places
@@ -825,7 +825,7 @@ paths:
           description: ''
     post:
       operationId: teams_create
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       tags:
       - teams
       requestBody:
@@ -852,7 +852,7 @@ paths:
   /api/teams/{id}/:
     get:
       operationId: teams_retrieve
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -873,7 +873,7 @@ paths:
           description: ''
     put:
       operationId: teams_update
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -906,7 +906,7 @@ paths:
           description: ''
     patch:
       operationId: teams_partial_update
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -938,7 +938,7 @@ paths:
           description: ''
     delete:
       operationId: teams_destroy
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -956,7 +956,7 @@ paths:
   /api/teams/{id}/invite/:
     post:
       operationId: teams_invite_create
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -990,7 +990,7 @@ paths:
   /api/teams/{id}/join/:
     post:
       operationId: teams_join_create
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -1023,7 +1023,7 @@ paths:
   /api/teams/{id}/leave/:
     post:
       operationId: teams_leave_create
-      description: CRUD команд + подать заявку, пригласить, выйти.
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
       parameters:
       - in: path
         name: id
@@ -1033,6 +1033,36 @@ paths:
         required: true
       tags:
       - teams
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/teams/{id}/remove-member/:
+    post:
+      operationId: teams_remove_member_create
+      description: CRUD команд + подать заявку, пригласить, выйти, исключить участника.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Команда.
+        required: true
+      tags:
+      - teams
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RemoveMemberRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RemoveMemberRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RemoveMemberRequest'
+        required: true
       security:
       - jwtAuth: []
       responses:
@@ -1733,6 +1763,14 @@ components:
       - password
       - university_id
       - username
+    RemoveMemberRequest:
+      type: object
+      properties:
+        user:
+          type: integer
+          description: id пользователя, которого нужно исключить
+      required:
+      - user
     RequestStatusEnum:
       enum:
       - pending
