@@ -21,7 +21,7 @@ function Block({ id, title, hint, fetchState, render, emptyText, highlight }) {
       {hint && <p className="muted">{hint}</p>}
       {loading && <Loading />}
       <ErrorMessage error={error} onRetry={reload} />
-      {data && data.results.length === 0 && <EmptyState text={emptyText} icon="📭" />}
+      {data && data.results.length === 0 && <EmptyState text={emptyText} />}
       {data && data.results.length > 0 && (
         <ul className="list">{data.results.map((item) => <li key={item.id}>{render(item, reload)}</li>)}</ul>
       )}

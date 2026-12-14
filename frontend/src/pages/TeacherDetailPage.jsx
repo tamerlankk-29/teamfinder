@@ -89,7 +89,7 @@ export default function TeacherDetailPage() {
       <ErrorMessage error={formError} />
 
       <div className="section-title"><h2>Предложенные темы</h2></div>
-      {teacher.topics.length === 0 && <EmptyState text="Темы пока не добавлены." icon="📚" />}
+      {teacher.topics.length === 0 && <EmptyState text="Темы пока не добавлены." />}
       <div className="grid">
         {teacher.topics.map((t) => (
           <article key={t.id} className="card student-card">

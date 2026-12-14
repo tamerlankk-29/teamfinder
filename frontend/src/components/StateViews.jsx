@@ -22,10 +22,9 @@ export function ErrorMessage({ error, onRetry }) {
   );
 }
 
-export function EmptyState({ text = "Здесь пока ничего нет.", icon = "🌿", children }) {
+export function EmptyState({ text = "Здесь пока ничего нет.", children }) {
   return (
     <div className="state state-empty">
-      <span className="state-empty-icon" aria-hidden="true">{icon}</span>
       <p>{text}</p>
       {children}
     </div>

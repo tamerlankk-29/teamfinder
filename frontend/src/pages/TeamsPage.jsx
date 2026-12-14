@@ -29,9 +29,9 @@ export default function TeamsPage() {
       <div className="page-head">
         <div>
           <h1>Найти команду</h1>
-          <p>Выберите команду по теме и подайте заявку. Создатель ответит во «Входящих».</p>
+          <p>Выберите команду по теме и подайте заявку. Ответ придёт в раздел «Заявки».</p>
         </div>
-        <Link className="btn" to="/teams/new">+ Создать команду</Link>
+        <Link className="btn" to="/teams/new">Создать команду</Link>
       </div>
 
       <div className="toolbar">
@@ -66,7 +66,7 @@ export default function TeamsPage() {
       {loading && <Loading />}
       <ErrorMessage error={error} onRetry={reload} />
       {!loading && data && data.results.length === 0 && (
-        <EmptyState text={noFilters ? "Команд пока нет. Создайте первую!" : "По вашему запросу команд не найдено."} icon="🔍">
+        <EmptyState text={noFilters ? "Команд пока нет. Создайте первую!" : "По вашему запросу команд не найдено."}>
           {noFilters ? (
             <Link className="btn" to="/teams/new">Создать команду</Link>
           ) : (

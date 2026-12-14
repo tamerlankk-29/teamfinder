@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { EmptyState, Notice } from "../components/StateViews";
+import { EmptyState } from "../components/StateViews";
 import TeamCard from "../components/TeamCard";
 import { useAuth } from "../context/AuthContext";
 import useFetch from "../hooks/useFetch";
@@ -13,14 +13,11 @@ function Stat({ value, label, to, accent }) {
   );
 }
 
-function Action({ to, icon, title, text }) {
+function Action({ to, title, text }) {
   return (
     <Link to={to} className="card card-link action-card">
-      <span className="action-icon" aria-hidden="true">{icon}</span>
-      <span>
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </span>
+      <h3>{title}</h3>
+      <p>{text}</p>
     </Link>
   );
 }
@@ -34,10 +31,6 @@ export default function HomePage() {
   const invites = useFetch(isTeacher ? null : "/invitations/?box=incoming&status=pending");
   const applications = useFetch(isTeacher ? "/applications/?status=pending" : null);
 
-  const waiting = isTeacher
-    ? applications.data?.count || 0
-    : (joinReqs.data?.count || 0) + (invites.data?.count || 0);
-
   return (
     <section>
       <div className="page-head">
@@ -49,21 +42,15 @@ export default function HomePage() {
               : "TeamFinder помогает собрать команду для дипломного проекта или хакатона."}
           </p>
         </div>
-        {!isTeacher && <Link className="btn" to="/teams/new">+ Создать команду</Link>}
+        {!isTeacher && <Link className="btn" to="/teams/new">Создать команду</Link>}
       </div>
 
-      {waiting > 0 && (
-        <Notice>
-          <span>Ждут вашего решения: <strong>{waiting}</strong>.</span>
-          <Link className="btn btn-sm" to="/inbox" style={{ marginLeft: "auto" }}>Открыть заявки</Link>
-        </Notice>
-      )}
 
       {isTeacher ? (
         <div className="grid-3">
           <Stat value={applications.data?.count} label="Новых заявок от команд" to="/inbox" accent />
           <Stat value={user.full_name} label="Мои темы и профиль" to={`/teachers/${user.id}`} />
-          <Stat value="→" label="Все преподаватели" to="/teachers" />
+          <Stat value="Темы" label="Все преподаватели и их темы" to="/teachers" />
         </div>
       ) : (
         <>
@@ -75,10 +62,10 @@ export default function HomePage() {
 
           <div className="section-title">
             <h2>Мои команды</h2>
-            <Link to="/teams">Все команды →</Link>
+            <Link to="/teams">Все команды</Link>
           </div>
           {myTeams.data && myTeams.data.results.length === 0 ? (
-            <EmptyState text="Вы пока не состоите ни в одной команде." icon="🌱">
+            <EmptyState text="Вы пока не состоите ни в одной команде.">
               <div className="actions" style={{ justifyContent: "center" }}>
                 <Link className="btn" to="/teams">Найти команду</Link>
                 <Link className="btn btn-light" to="/teams/new">Создать свою</Link>
@@ -93,13 +80,12 @@ export default function HomePage() {
       )}
 
       <div className="section-title">
-        <h2>Что можно сделать</h2>
+        <h2>С чего начать</h2>
       </div>
       <div className="grid">
-        <Action to="/teams" icon="⌕" title="Найти команду" text="Темы проектов, требования и свободные места." />
-        {!isTeacher && <Action to="/teams/new" icon="+" title="Создать команду" text="Название, тема, ссылка на чат и приглашения." />}
-        <Action to="/students" icon="☺" title="Найти тиммейта" text="Фильтры по специальности, школе, полу и вузу." />
-        <Action to="/teachers" icon="✎" title="Темы преподавателей" text="Выберите тему и отправьте заявку с письмом." />
+        <Action to="/teams" title="Найти команду" text="Темы проектов, требования и свободные места." />
+        <Action to="/students" title="Найти тиммейта" text="Фильтры по специальности, школе, полу и вузу." />
+        <Action to="/teachers" title="Темы преподавателей" text="Выберите тему и отправьте заявку с письмом." />
       </div>
     </section>
   );
