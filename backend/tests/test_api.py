@@ -1,4 +1,5 @@
 """Интеграционные тесты API: запросы проходят через HTTP-слой и пишут в БД."""
+from api import services
 from core.models import Status, Team, TeacherApplication
 
 
@@ -98,3 +99,31 @@ def test_non_owner_cannot_invite(auth_client, team, student2, make_user):
     make_user("student3")
     resp = auth_client(student2).post(f"/api/teams/{team.id}/invite/", {"username": "student3"}, format="json")
     assert resp.status_code == 403
+
+
+def test_admin_hidden_from_teammate_search(auth_client, student, make_user):
+    make_user("admin1", is_staff=True)
+    resp = auth_client(student).get("/api/students/")
+    assert "admin1" not in [s["username"] for s in resp.data["results"]]
+
+
+def test_owner_can_remove_member(auth_client, team, student, student2):
+    services.add_member(team, student2)
+    resp = auth_client(student).post(f"/api/teams/{team.id}/remove-member/", {"user": student2.id}, format="json")
+    assert resp.status_code == 204
+    assert not team.memberships.filter(user=student2).exists()
+
+
+def test_member_cannot_remove_others(auth_client, team, student, student2, make_user):
+    student3 = make_user("student3")
+    services.add_member(team, student2)
+    services.add_member(team, student3)
+    resp = auth_client(student2).post(f"/api/teams/{team.id}/remove-member/", {"user": student3.id}, format="json")
+    assert resp.status_code == 403
+    assert team.memberships.filter(user=student3).exists()
+
+
+def test_owner_cannot_remove_self(auth_client, team, student):
+    resp = auth_client(student).post(f"/api/teams/{team.id}/remove-member/", {"user": student.id}, format="json")
+    assert resp.status_code == 400
+    assert resp.data["error"]["code"] == "validation_error"

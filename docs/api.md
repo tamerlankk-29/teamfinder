@@ -29,6 +29,7 @@
 | POST | `/teams/{id}/join/` | студент | Подать заявку на вступление `{"message": "..."}` |
 | POST | `/teams/{id}/invite/` | создатель команды | Пригласить студента `{"username": "..."}` |
 | POST | `/teams/{id}/leave/` | участник | Выйти из команды |
+| POST | `/teams/{id}/remove-member/` | создатель | Исключить участника: `{"user": <id>}` |
 | GET, POST | `/applications/` | авторизованный | Заявки преподавателю (преподаватель видит входящие, студент — заявки своих команд) |
 | GET, PATCH | `/applications/{id}/` | PATCH только преподаватель-адресат | `{"status": "accepted" \| "rejected"}` |
 | GET | `/join-requests/?box=incoming\|outgoing` | авторизованный | Заявки на вступление |

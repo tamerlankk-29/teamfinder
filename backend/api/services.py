@@ -40,6 +40,17 @@ def request_to_join(team: Team, user: User, message: str = "") -> JoinRequest:
     return JoinRequest.objects.create(team=team, user=user, message=message)
 
 
+def remove_member(team: Team, actor: User, user_id: int) -> None:
+    """Создатель исключает участника из команды."""
+    if team.owner != actor:
+        raise PermissionDenied("Исключать участников может только создатель команды.")
+    if team.owner_id == user_id:
+        raise ValidationError({"user": "Создатель не может исключить сам себя."})
+    deleted, _ = team.memberships.filter(user_id=user_id).delete()
+    if not deleted:
+        raise ValidationError({"user": "Этот пользователь не состоит в команде."})
+
+
 def invite(team: Team, invited_by: User, username: str) -> Invitation:
     if team.owner != invited_by:
         raise PermissionDenied("Приглашать может только создатель команды.")
