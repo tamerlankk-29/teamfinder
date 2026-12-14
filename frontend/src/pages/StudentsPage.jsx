@@ -89,7 +89,7 @@ export default function StudentsPage() {
       {loading && <Loading />}
       <ErrorMessage error={error} onRetry={reload} />
       {!loading && data && data.results.length === 0 && (
-        <EmptyState text="Никого не нашли. Попробуйте ослабить фильтры." icon="🔍">
+        <EmptyState text="Никого не нашли. Попробуйте ослабить фильтры.">
           <button type="button" className="btn btn-light" onClick={reset}>Сбросить фильтры</button>
         </EmptyState>
       )}

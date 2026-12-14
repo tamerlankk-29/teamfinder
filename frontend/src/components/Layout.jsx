@@ -20,9 +20,7 @@ export default function Layout() {
     <>
       <header className="header">
         <div className="header-inner">
-          <NavLink to="/" className="logo">
-            <span className="logo-mark" aria-hidden="true">TF</span> TeamFinder
-          </NavLink>
+          <NavLink to="/" className="logo">TeamFinder</NavLink>
           <button
             type="button"
             className="menu-toggle"

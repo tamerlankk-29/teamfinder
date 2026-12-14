@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import Avatar from "../components/Avatar";
-import Capacity from "../components/Capacity";
 import DecisionButtons from "../components/DecisionButtons";
 import FormField from "../components/FormField";
 import { EmptyState, ErrorMessage, Loading, SuccessMessage } from "../components/StateViews";
@@ -11,10 +10,9 @@ import { useAuth } from "../context/AuthContext";
 import useFetch from "../hooks/useFetch";
 
 /** Блок «Ваш статус»: что текущий пользователь может сделать с этой командой. */
-function StatusPanel({ icon, tone = "", title, children }) {
+function StatusPanel({ title, children }) {
   return (
     <div className="card status-panel">
-      <span className={`status-icon ${tone}`} aria-hidden="true">{icon}</span>
       <h2 style={{ margin: 0 }}>{title}</h2>
       {children}
     </div>
@@ -70,7 +68,7 @@ export default function TeamDetailPage() {
   const onJoin = async (e) => {
     e.preventDefault();
     const ok = await run(() => api.post(`/teams/${id}/join/`, { message }),
-      "Заявка отправлена. Создатель команды получит её во «Входящих».");
+      "Заявка отправлена. Создатель увидит её в разделе «Заявки».");
     if (ok) setMessage("");
   };
 
@@ -114,14 +112,14 @@ export default function TeamDetailPage() {
   };
 
   const chat = team.is_member && team.chat_link && (
-    <a className="chat-link" href={team.chat_link} target="_blank" rel="noreferrer">💬 Чат команды</a>
+    <a className="chat-link" href={team.chat_link} target="_blank" rel="noreferrer">Открыть чат команды</a>
   );
 
   // Правая колонка: положение пользователя относительно команды
   let panel;
   if (isOwner) {
     panel = (
-      <StatusPanel icon="★" tone="status-icon-ok" title="Вы создатель команды">
+      <StatusPanel title="Вы создатель команды">
         <p className="muted">Принимайте заявки, приглашайте студентов и управляйте набором.</p>
         {chat}
         <div className="actions">
@@ -135,7 +133,7 @@ export default function TeamDetailPage() {
     );
   } else if (team.is_member) {
     panel = (
-      <StatusPanel icon="✓" tone="status-icon-ok" title="Вы участник команды">
+      <StatusPanel title="Вы участник команды">
         <p className="muted">Общайтесь с командой в чате. Ссылку видят только участники.</p>
         {chat || <p className="muted">Создатель пока не добавил ссылку на чат.</p>}
         <button type="button" className="btn btn-danger-light btn-sm" onClick={onLeave}>Выйти из команды</button>
@@ -143,26 +141,26 @@ export default function TeamDetailPage() {
     );
   } else if (!isStudent) {
     panel = (
-      <StatusPanel icon="i" title="Просмотр команды">
+      <StatusPanel title="Просмотр команды">
         <p className="muted">Преподаватели не вступают в команды. Команда может отправить вам заявку на тему.</p>
       </StatusPanel>
     );
   } else if (myPending) {
     panel = (
-      <StatusPanel icon="⏳" tone="status-icon-wait" title="Ваша заявка на рассмотрении">
+      <StatusPanel title="Ваша заявка на рассмотрении">
         <p className="muted">Создатель команды решит, принять ли вас. Ответ появится здесь и в разделе «Заявки».</p>
         <StatusBadge status="pending" />
       </StatusPanel>
     );
   } else if (!team.is_open) {
     panel = (
-      <StatusPanel icon="🔒" title="Набор закрыт">
+      <StatusPanel title="Набор закрыт">
         <p className="muted">Команда сейчас не принимает заявки. Посмотрите <Link to="/teams?is_open=true">команды с открытым набором</Link>.</p>
       </StatusPanel>
     );
   } else if (isFull) {
     panel = (
-      <StatusPanel icon="👥" title="Свободных мест нет">
+      <StatusPanel title="Свободных мест нет">
         <p className="muted">Команда уже собрана. Посмотрите <Link to="/teams?has_places=true">команды со свободными местами</Link>.</p>
       </StatusPanel>
     );
@@ -170,7 +168,7 @@ export default function TeamDetailPage() {
     panel = (
       <form className="card status-panel" onSubmit={onJoin}>
         <h2 style={{ margin: 0 }}>Подать заявку</h2>
-        <p className="muted">Расскажите, чем вы можете помочь команде. Создатель увидит заявку во «Входящих».</p>
+        <p className="muted">Расскажите, чем вы можете помочь команде. Создатель увидит её в разделе «Заявки».</p>
         <FormField label="Сообщение команде (необязательно)" name="message" as="textarea" value={message}
           onChange={(e) => setMessage(e.target.value)} maxLength={1000} placeholder="Например: делаю бэкенд на Django, есть опыт с PostgreSQL" />
         <button className="btn btn-block" type="submit">Подать заявку</button>
@@ -182,16 +180,13 @@ export default function TeamDetailPage() {
     <section className="stack">
       <p className="muted" style={{ margin: 0 }}><Link to="/teams">← Все команды</Link></p>
 
-      <div className="card hero">
-        <Avatar name={team.name} src={team.avatar} alt={`Аватарка команды ${team.name}`} size="xl" />
+      <div className="hero">
+        {team.avatar && <Avatar name={team.name} src={team.avatar} alt={`Аватарка команды ${team.name}`} size="xl" />}
         <div className="hero-body">
           <h1>{team.name}</h1>
           <div className="hero-meta">
             <span>Участников: {team.members_count} из {team.max_members} · {team.is_open ? "набор открыт" : "набор закрыт"}</span>
-            <span className="badge badge-plain">создатель {team.owner.full_name}</span>
-          </div>
-          <div style={{ maxWidth: 360, marginTop: 10 }}>
-            <Capacity count={team.members_count} max={team.max_members} />
+            <span>Создатель: {team.owner.full_name}</span>
           </div>
         </div>
       </div>

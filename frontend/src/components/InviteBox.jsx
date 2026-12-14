@@ -19,7 +19,7 @@ export default function InviteBox({ student, teams }) {
     setStatus(null);
     try {
       await api.post(`/teams/${teamId || available[0].id}/invite/`, { username: student.username });
-      setStatus({ ok: true, text: "Приглашение отправлено ✓" });
+      setStatus({ ok: true, text: "Приглашение отправлено" });
       setOpen(false);
     } catch (err) {
       setStatus({ ok: false, text: err.message });
