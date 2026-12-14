@@ -298,6 +298,7 @@ p { margin: 0 0 8px; }
 /* ---------- Адаптив ---------- */
 @media (max-width: 960px) {
   .layout-2 { grid-template-columns: 1fr; }
+  .layout-2 > aside { order: -1; } /* на телефоне блок «Ваш статус» показываем сразу под шапкой */
   .grid-3 { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {

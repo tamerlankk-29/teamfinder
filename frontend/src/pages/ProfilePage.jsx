@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { api } from "../api/client";
+import { Link } from "react-router-dom";
+import Avatar from "../components/Avatar";
 import FormField from "../components/FormField";
 import { ErrorMessage, SuccessMessage } from "../components/StateViews";
 import { useAuth } from "../context/AuthContext";
@@ -36,12 +38,15 @@ export default function ProfilePage() {
   };
 
   return (
-    <section className="card narrow">
-      <h1>Мой профиль</h1>
-      <p className="muted">
-        {user.username} · {user.role === "teacher" ? "Преподаватель" : "Студент"} · {user.university?.name}
-        {user.role === "student" && (user.is_verified ? " · студбилет проверен" : " · студбилет на проверке")}
-      </p>
+    <section>
+      <div className="page-head">
+        <div>
+          <h1>Мой профиль</h1>
+          <p>Заполненный профиль помогает другим найти вас по специальности и школе.</p>
+        </div>
+      </div>
+      <div className="layout-2">
+      <div className="card">
       <SuccessMessage text={success} />
       <ErrorMessage error={error} />
       <form onSubmit={onSubmit} noValidate>
@@ -64,6 +69,27 @@ export default function ProfilePage() {
         <FormField label="О себе" name="bio" as="textarea" value={form.bio} onChange={onChange} />
         <button className="btn" type="submit">Сохранить</button>
       </form>
+      </div>
+      <aside className="card status-panel">
+        <Avatar name={user.full_name} size="xl" />
+        <div>
+          <h2 style={{ margin: 0 }}>{user.full_name}</h2>
+          <p className="muted">@{user.username}</p>
+        </div>
+        <div className="badges">
+          <span className="badge badge-primary">{user.role === "teacher" ? "Преподаватель" : "Студент"}</span>
+          {user.role === "student" && (user.is_verified
+            ? <span className="badge badge-accepted">Студбилет проверен</span>
+            : <span className="badge badge-pending">Студбилет на проверке</span>)}
+        </div>
+        <p className="muted">{user.university?.name}</p>
+        {user.role === "student" ? (
+          <Link className="btn btn-light btn-sm" to="/teams?mine=true">Мои команды</Link>
+        ) : (
+          <Link className="btn btn-light btn-sm" to={`/teachers/${user.id}`}>Мои темы</Link>
+        )}
+      </aside>
+      </div>
     </section>
   );
 }

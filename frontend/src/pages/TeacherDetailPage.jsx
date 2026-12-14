@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
+import Avatar from "../components/Avatar";
 import FormField from "../components/FormField";
 import { EmptyState, ErrorMessage, Loading, SuccessMessage } from "../components/StateViews";
 import { useAuth } from "../context/AuthContext";
@@ -73,27 +74,34 @@ export default function TeacherDetailPage() {
   };
 
   return (
-    <section>
-      <div className="card">
-        <h1>{teacher.full_name}</h1>
-        <p className="muted">{teacher.university?.name} · {teacher.school}</p>
-        {teacher.bio && <p>{teacher.bio}</p>}
+    <section className="stack">
+      <p className="muted" style={{ margin: 0 }}><Link to="/teachers">← Все преподаватели</Link></p>
+      <div className="card hero">
+        <Avatar name={teacher.full_name} size="xl" />
+        <div className="hero-body">
+          <h1>{teacher.full_name}</h1>
+          <p className="muted">{[teacher.university?.name, teacher.school].filter(Boolean).join(" · ")}</p>
+          {teacher.bio && <p>{teacher.bio}</p>}
+        </div>
       </div>
 
       <SuccessMessage text={success} />
       <ErrorMessage error={formError} />
 
-      <h2>Предложенные темы</h2>
-      {teacher.topics.length === 0 && <EmptyState text="Темы пока не добавлены." />}
-      {teacher.topics.map((t) => (
-        <article key={t.id} className="card">
-          <h3>{t.title} {!t.is_open && <span className="badge">закрыта</span>}</h3>
-          {t.description && <p>{t.description}</p>}
-          {isMe && (
-            <button type="button" className="btn btn-light" onClick={() => deleteTopic(t.id)}>Удалить</button>
-          )}
-        </article>
-      ))}
+      <div className="section-title"><h2>Предложенные темы</h2></div>
+      {teacher.topics.length === 0 && <EmptyState text="Темы пока не добавлены." icon="📚" />}
+      <div className="grid">
+        {teacher.topics.map((t) => (
+          <article key={t.id} className="card student-card">
+            <h3>{t.title}</h3>
+            <div>{t.is_open ? <span className="badge badge-open">Открыта</span> : <span className="badge badge-closed">Закрыта</span>}</div>
+            {t.description && <p className="student-meta">{t.description}</p>}
+            {isMe && (
+              <button type="button" className="btn btn-danger-light btn-sm" onClick={() => deleteTopic(t.id)}>Удалить</button>
+            )}
+          </article>
+        ))}
+      </div>
 
       {isMe && (
         <form className="card" onSubmit={submitTopic} noValidate>
@@ -131,6 +139,7 @@ export default function TeacherDetailPage() {
               )}
               <FormField label="Письмо преподавателю" name="letter" as="textarea" value={app.letter} error={errors.letter}
                 onChange={(e) => setApp({ ...app, letter: e.target.value })} />
+              <p className="field-hint">Преподаватель увидит заявку в разделе «Заявки» и примет или отклонит её.</p>
               <button className="btn" type="submit">Отправить заявку</button>
             </>
           )}

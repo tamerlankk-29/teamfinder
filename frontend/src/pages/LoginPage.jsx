@@ -41,19 +41,26 @@ export default function LoginPage() {
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   return (
-    <section className="card narrow">
-      <h1>Вход</h1>
+    <section className="auth">
+      <div className="auth-head">
+        <div className="logo-mark" aria-hidden="true">TF</div>
+        <h1>Вход</h1>
+        <p>Найдите команду для диплома или хакатона.</p>
+      </div>
+      <div className="card">
       <ErrorMessage error={error} />
       <form onSubmit={onSubmit} noValidate>
         <FormField label="Логин" name="username" value={form.username} onChange={onChange}
           error={errors.username} autoComplete="username" />
         <FormField label="Пароль" name="password" type="password" value={form.password} onChange={onChange}
           error={errors.password} autoComplete="current-password" />
-        <button className="btn" type="submit" disabled={submitting}>
+        <button className="btn btn-block" type="submit" disabled={submitting}>
           {submitting ? "Входим..." : "Войти"}
         </button>
       </form>
-      <p className="muted">
+      <p className="demo-hint">Демо-аккаунт: tamerlan / demo12345</p>
+      </div>
+      <p className="auth-foot">
         Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
       </p>
     </section>
